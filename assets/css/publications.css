@@ -99,28 +99,47 @@
   height: auto;
   object-fit: contain;
   background: var(--theme-surface);
-  border: 1px solid color-mix(in srgb, var(--theme-border) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-border) 68%, transparent);
   border-radius: var(--theme-radius-md);
   filter: var(--theme-teaser-filter);
+  cursor: zoom-in;
   opacity: 0;
-  transition: opacity var(--theme-duration-medium) var(--theme-ease-standard);
+  transition: opacity var(--theme-duration-medium) var(--theme-ease-standard),
+    border-color var(--theme-duration-short) var(--theme-ease-standard),
+    box-shadow var(--theme-duration-medium) var(--theme-ease-standard);
 }
 
 .publications .pub-row .abbr img.teaser.md-image-ready {
   opacity: 1;
 }
 
+@media (hover: hover) {
+  .publications .pub-row .abbr img.teaser:hover {
+    border-color: var(--theme-primary);
+    box-shadow: var(--theme-elevation-1);
+  }
+}
+
 .publications .pub-row .abbr .badge {
   display: inline-block;
   margin-top: 9px;
   padding: 4px 10px;
+  border: 1px solid transparent;
   border-radius: var(--theme-radius-full);
   background: var(--theme-primary);
   color: var(--theme-on-primary);
-  font: 500 11px/1.4 Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  letter-spacing: .5px;
+  font: 600 11px/1.35 Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .35px;
   text-align: center;
   white-space: nowrap;
+}
+
+.publications .pub-row .abbr .badge.badge-preprint,
+.publications .pub-mini-badge.badge-preprint {
+  background: var(--theme-badge-preprint-bg);
+  color: var(--theme-badge-preprint-text);
+  border: 1px solid var(--theme-badge-preprint-border);
 }
 
 .publications .pub-row .title {
@@ -254,7 +273,7 @@
   color: var(--theme-primary);
 }
 
-/* Compact co-authored entries */
+/* Compact co-authored entries: fixed badge column keeps all titles vertically flush */
 .publications .pub-mini-list {
   display: grid;
   gap: 8px;
@@ -265,9 +284,9 @@
 
 .publications .pub-mini {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 78px minmax(0, 1fr);
   align-items: baseline;
-  gap: 3px 10px;
+  gap: 3px 12px;
   margin: 0;
   padding: 11px 14px;
   background: var(--theme-surface);
@@ -287,12 +306,16 @@
 .publications .pub-mini-badge {
   grid-row: 1;
   align-self: center;
-  padding: 3px 9px;
+  width: 78px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
   border-radius: var(--theme-radius-full);
   background: var(--theme-primary-container);
   color: var(--theme-on-primary-container);
-  font: 500 11px/1.4 Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  letter-spacing: .4px;
+  font: 600 11px/1.35 Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .25px;
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -386,8 +409,14 @@
   }
 
   .publications .pub-mini {
-    gap: 4px 8px;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 4px 10px;
     padding: 10px 12px;
+  }
+
+  .publications .pub-mini-badge {
+    width: 74px;
+    font-size: 10.5px;
   }
 
   .publications .pub-mini-title {

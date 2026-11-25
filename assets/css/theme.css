@@ -22,6 +22,11 @@
   --theme-button-text: #3b1508;
   --theme-button-background: #f0dcce;
   --theme-button-hover: #e7ccba;
+  --theme-badge-preprint-bg: #efede6;
+  --theme-badge-preprint-text: #5e5d59;
+  --theme-badge-preprint-border: #d8d4c8;
+  --theme-toast-bg: #242320;
+  --theme-toast-text: #f6f4ee;
   --theme-shadow: rgba(60, 45, 35, .10);
 
   /* Media softening in dark mode */
@@ -72,6 +77,11 @@
     --theme-button-text: #f4d3bf;
     --theme-button-background: #4e3226;
     --theme-button-hover: #5e4032;
+    --theme-badge-preprint-bg: #2a2926;
+    --theme-badge-preprint-text: #c6c3bb;
+    --theme-badge-preprint-border: #44423c;
+    --theme-toast-bg: #f0eee6;
+    --theme-toast-text: #141413;
     --theme-shadow: rgba(0, 0, 0, .28);
     --theme-teaser-filter: brightness(.92) contrast(1.03);
     --theme-map-opacity: .84;
@@ -98,6 +108,11 @@ html[data-theme="dark"] {
   --theme-button-text: #f4d3bf;
   --theme-button-background: #4e3226;
   --theme-button-hover: #5e4032;
+  --theme-badge-preprint-bg: #2a2926;
+  --theme-badge-preprint-text: #c6c3bb;
+  --theme-badge-preprint-border: #44423c;
+  --theme-toast-bg: #f0eee6;
+  --theme-toast-text: #141413;
   --theme-shadow: rgba(0, 0, 0, .28);
   --theme-teaser-filter: brightness(.92) contrast(1.03);
   --theme-map-opacity: .84;

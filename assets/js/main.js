@@ -6,6 +6,23 @@
   var systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
   /* ------------------------------------------------------------
+   * Shared M3 Toast Notification
+   * ------------------------------------------------------------ */
+  var toastEl = document.getElementById('md-toast');
+  var toastTextEl = toastEl && toastEl.querySelector('.md-toast-text');
+  var toastTimer = 0;
+
+  function showToast(message) {
+    if (!toastEl || !toastTextEl) return;
+    clearTimeout(toastTimer);
+    toastTextEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('is-visible');
+    }, 2400);
+  }
+
+  /* ------------------------------------------------------------
    * 1. Theme Toggle
    * ------------------------------------------------------------ */
   (function initThemeToggle() {
@@ -18,7 +35,8 @@
       'primary', 'primary-hover', 'primary-soft', 'on-primary', 'primary-container',
       'on-primary-container', 'background', 'surface', 'surface-container', 'text',
       'text-secondary', 'text-muted', 'border', 'button-text', 'button-background',
-      'button-hover'
+      'button-hover', 'badge-preprint-bg', 'badge-preprint-text', 'badge-preprint-border',
+      'toast-bg', 'toast-text'
     ];
 
     var registered = !!(window.CSS && CSS.registerProperty);
@@ -82,7 +100,6 @@
       clearTimeout(fadeTimer);
       if (!reducedMotionQuery.matches) {
         root.classList.add(registered ? 'theme-fade' : 'theme-fade-fallback');
-        // Commit transition properties before updating theme tokens.
         getComputedStyle(root).getPropertyValue('--theme-background');
       }
       root.dataset.theme = next;
@@ -134,7 +151,49 @@
   }());
 
   /* ------------------------------------------------------------
-   * 3. WeChat Modal (Shared-Element WAAPI Motion)
+   * 3. One-Click Email Copy with Snackbar Feedback
+   * ------------------------------------------------------------ */
+  (function initEmailCopy() {
+    var link = document.querySelector('.email-link[data-email]');
+    if (!link) return;
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var email = link.getAttribute('data-email');
+      if (!email) return;
+      e.preventDefault();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          showToast('Copied ' + email);
+        }).catch(function () {
+          if (fallbackCopy(email)) showToast('Copied ' + email);
+          else window.location.href = 'mailto:' + email;
+        });
+      } else if (fallbackCopy(email)) {
+        showToast('Copied ' + email);
+      } else {
+        window.location.href = 'mailto:' + email;
+      }
+    });
+  }());
+
+  /* ------------------------------------------------------------
+   * 4. WeChat Modal (Shared-Element WAAPI Motion)
    * ------------------------------------------------------------ */
   (function initWeChatModal() {
     var trigger = document.querySelector('.wechat-link');
@@ -315,7 +374,104 @@
   }());
 
   /* ------------------------------------------------------------
-   * 4. GitHub Star Counts (Deduplicated & Session-Cached)
+   * 5. Publication Figure Lightbox (Click-to-Zoom)
+   * ------------------------------------------------------------ */
+  (function initFigureLightbox() {
+    var modal = document.getElementById('figure-modal');
+    if (!modal) return;
+
+    var imgEl = modal.querySelector('.md-lightbox-img');
+    var captionEl = modal.querySelector('.md-lightbox-caption');
+    var closeBtn = modal.querySelector('.md-modal-close');
+    var scrim = modal.querySelector('.md-modal-scrim');
+    var isOpen = false;
+    var closeTimer = 0;
+    var lastFocus = null;
+    var oldOverflow = '';
+    var background = [];
+
+    function openFigure(triggerImg) {
+      if (isOpen) return;
+      clearTimeout(closeTimer);
+      lastFocus = triggerImg;
+      oldOverflow = document.documentElement.style.overflow;
+
+      var row = triggerImg.closest('.pub-row');
+      var titleEl = row && row.querySelector('.title');
+      var caption = titleEl ? titleEl.textContent.trim().replace(/\s+/g, ' ') : (triggerImg.alt || '');
+
+      imgEl.src = triggerImg.currentSrc || triggerImg.src;
+      imgEl.alt = triggerImg.alt || caption;
+      captionEl.textContent = caption;
+
+      modal.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      getComputedStyle(modal).opacity;
+      modal.classList.add('md-open');
+
+      background = Array.prototype.map.call(
+        document.querySelectorAll('.wrapper, .theme-toggle, #back-to-top, .skip-link'),
+        function (element) {
+          var item = { element: element, inert: element.inert };
+          element.inert = true;
+          return item;
+        }
+      );
+
+      isOpen = true;
+      closeBtn.focus({ preventScroll: true });
+    }
+
+    function finishClose() {
+      modal.hidden = true;
+      document.documentElement.style.overflow = oldOverflow;
+      background.forEach(function (item) { item.element.inert = item.inert; });
+      background = [];
+      isOpen = false;
+      if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+    }
+
+    function closeFigure() {
+      if (!isOpen) return;
+      modal.classList.remove('md-open');
+      if (reducedMotionQuery.matches) {
+        finishClose();
+      } else {
+        closeTimer = window.setTimeout(finishClose, 260);
+      }
+    }
+
+    var teasers = document.querySelectorAll('.publications .pub-row img.teaser');
+    Array.prototype.forEach.call(teasers, function (img) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Enlarge figure: ' + (img.alt || 'publication diagram'));
+      img.addEventListener('click', function () { openFigure(img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openFigure(img);
+        }
+      });
+    });
+
+    modal.addEventListener('pointerdown', function (e) {
+      if (e.target === scrim) closeFigure();
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target instanceof Element && e.target.closest('[data-md-modal-close]')) closeFigure();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeFigure(); }
+      if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus({ preventScroll: true }); }
+    });
+  }());
+
+  /* ------------------------------------------------------------
+   * 6. GitHub Star Counts (Deduplicated & Session-Cached)
    * ------------------------------------------------------------ */
   (function initGitHubStars() {
     var CACHE_KEY = 'gh_stars_v1';
@@ -377,7 +533,7 @@
   }());
 
   /* ------------------------------------------------------------
-   * 5. Teaser Image Reveal & Flicker-Free Scroll Reveal
+   * 7. Teaser Image Reveal & Flicker-Free Scroll Reveal
    * ------------------------------------------------------------ */
   (function initRevealAndMedia() {
     var teaserImages = document.querySelectorAll('.material-home .pub-row img.teaser');
@@ -432,7 +588,7 @@
   }());
 
   /* ------------------------------------------------------------
-   * 6. M3 Ripple & Tactile State Feedback
+   * 8. M3 Ripple & Tactile State Feedback
    * ------------------------------------------------------------ */
   (function initFeedback() {
     var FEEDBACK_HOSTS = '.material-home button, .material-home a.btn, .material-home .profile-nav a, .material-home .social-icons a, .material-home .full-list';
@@ -533,7 +689,7 @@
   }());
 
   /* ------------------------------------------------------------
-   * 7. Sidebar Navigation Rail, Sliding Indicator & Scroll Sync
+   * 9. Sidebar Navigation Rail, Sliding Indicator & Scroll Sync
    * ------------------------------------------------------------ */
   (function initProfileNav() {
     var nav = document.querySelector('.profile-nav');
@@ -699,7 +855,7 @@
   }());
 
   /* ------------------------------------------------------------
-   * 8. News Scroll Edge Fades
+   * 10. News Scroll Edge Fades
    * ------------------------------------------------------------ */
   (function initNewsFades() {
     var newsScroll = document.querySelector('.news-scroll');
