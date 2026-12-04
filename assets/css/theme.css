@@ -1,150 +1,168 @@
 /*
- * Homepage theme interface — Material Design 3 (warm paper & terracotta palette)
+ * Homepage theme tokens — Warm Editorial Paper & Terracotta
  *
- * Edit the tokens below to retheme the homepage from a single place.
  * Manual toggling sets html[data-theme]; system preference applies automatically otherwise.
  */
 :root {
-  /* Color roles — warm paper & terracotta */
+  /* Color roles */
   --theme-primary: #b0522f;
-  --theme-primary-hover: #96452a;
-  --theme-primary-soft: #f6e3d8;
+  --theme-primary-hover: #924022;
+  --theme-primary-soft: rgba(176, 82, 47, .10);
   --theme-on-primary: #ffffff;
-  --theme-primary-container: #f4ded2;
-  --theme-on-primary-container: #3b1508;
+  --theme-primary-container: #f4e2d6;
+  --theme-on-primary-container: #4a1c0b;
   --theme-background: #faf9f5;
   --theme-surface: #ffffff;
-  --theme-surface-container: #f0eee6;
-  --theme-text: #141413;
-  --theme-text-secondary: #5e5d59;
-  --theme-text-muted: #87867f;
-  --theme-border: #e3e0d7;
-  --theme-button-text: #3b1508;
-  --theme-button-background: #f0dcce;
-  --theme-button-hover: #e7ccba;
-  --theme-badge-preprint-bg: #efede6;
-  --theme-badge-preprint-text: #5e5d59;
-  --theme-badge-preprint-border: #d8d4c8;
-  --theme-toast-bg: #242320;
-  --theme-toast-text: #f6f4ee;
-  --theme-shadow: rgba(60, 45, 35, .10);
+  --theme-surface-container: #f2f0e8;
+  --theme-surface-hover: rgba(176, 82, 47, .042);
+  --theme-glide-bg: rgba(176, 82, 47, .052);
+  --theme-ambient-glow: rgba(176, 82, 47, .058);
+  --theme-grain-opacity: .022;
+  --theme-text: #181715;
+  --theme-text-secondary: #585651;
+  --theme-text-muted: #84827a;
+  --theme-border: #e4e1d8;
+  --theme-hairline: rgba(24, 23, 21, .09);
+  --theme-button-text: #3e271d;
+  --theme-button-background: rgba(176, 82, 47, .06);
+  --theme-button-hover: rgba(176, 82, 47, .13);
+  --theme-badge-preprint-bg: transparent;
+  --theme-badge-preprint-text: #68665f;
+  --theme-badge-preprint-border: #d5d1c6;
+  --theme-toast-bg: #201f1d;
+  --theme-toast-text: #f7f5ef;
 
-  /* Media softening in dark mode */
+  /* Media softening & map blending */
   --theme-teaser-filter: none;
-  --theme-map-opacity: 1;
+  --theme-map-opacity: .92;
+  --theme-map-filter: none;
+  --theme-map-blend: multiply;
 
-  /* Elevation (M3 levels 1–3) */
-  --theme-elevation-1: 0 1px 2px rgba(20, 19, 17, .06), 0 1px 3px 1px rgba(20, 19, 17, .04);
-  --theme-elevation-2: 0 2px 4px rgba(20, 19, 17, .07), 0 3px 8px 2px rgba(20, 19, 17, .06);
-  --theme-elevation-3: 0 4px 8px rgba(20, 19, 17, .09), 0 8px 24px 4px rgba(20, 19, 17, .09);
+  /* Subtle elevation (used sparingly for floating controls, tooltips, modals) */
+  --theme-elevation-1: 0 1px 2px rgba(20, 19, 17, .05), 0 1px 3px rgba(20, 19, 17, .04);
+  --theme-elevation-2: 0 4px 12px rgba(20, 19, 17, .07), 0 1px 3px rgba(20, 19, 17, .05);
+  --theme-elevation-3: 0 12px 32px rgba(20, 19, 17, .14), 0 2px 8px rgba(20, 19, 17, .08);
 
-  /* Motion (M3 easing curves & durations) */
+  /* Silky deceleration curves (compositor-friendly motion) */
   --theme-ease-standard: cubic-bezier(.2, 0, 0, 1);
-  --theme-ease-emphasized: cubic-bezier(.05, .7, .1, 1);
-  --theme-ease-emphasized-accelerate: cubic-bezier(.3, 0, .8, .15);
-  --theme-ease-spring: cubic-bezier(.2, 1.15, .35, 1);
-  --theme-duration-short: 150ms;
+  --theme-ease-silky: cubic-bezier(.22, 1, .36, 1);
+  --theme-ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+  --theme-ease-spring: cubic-bezier(.22, 1.12, .36, 1);
+  --theme-duration-fast: 160ms;
   --theme-duration-medium: 280ms;
-  --theme-duration-long: 460ms;
+  --theme-duration-slow: 460ms;
 
-  /* Shape (M3 shape scale) */
-  --theme-radius-sm: 8px;
-  --theme-radius-md: 12px;
-  --theme-radius-lg: 16px;
+  /* Shape scale */
+  --theme-radius-sm: 6px;
+  --theme-radius-md: 10px;
+  --theme-radius-lg: 14px;
   --theme-radius-full: 999px;
-
-  /* State layer opacities */
-  --md-state-hover-opacity: .08;
-  --md-state-focus-opacity: .12;
-  --md-state-pressed-opacity: .12;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --theme-primary: #e08b62;
-    --theme-primary-hover: #edaa87;
-    --theme-primary-soft: #4a3125;
-    --theme-on-primary: #431708;
-    --theme-primary-container: #4e3226;
-    --theme-on-primary-container: #f4d3bf;
+    --theme-primary-hover: #f0a884;
+    --theme-primary-soft: rgba(224, 139, 98, .14);
+    --theme-on-primary: #3b1407;
+    --theme-primary-container: #492f23;
+    --theme-on-primary-container: #f5d8c6;
     --theme-background: #141413;
-    --theme-surface: #1f1e1c;
-    --theme-surface-container: #242320;
+    --theme-surface: #1d1c1a;
+    --theme-surface-container: #22211e;
+    --theme-surface-hover: rgba(224, 139, 98, .065);
+    --theme-glide-bg: rgba(224, 139, 98, .078);
+    --theme-ambient-glow: rgba(224, 139, 98, .07);
+    --theme-grain-opacity: .03;
     --theme-text: #f0eee6;
-    --theme-text-secondary: #c6c3bb;
-    --theme-text-muted: #a09d95;
-    --theme-border: #3c3a35;
-    --theme-button-text: #f4d3bf;
-    --theme-button-background: #4e3226;
-    --theme-button-hover: #5e4032;
-    --theme-badge-preprint-bg: #2a2926;
-    --theme-badge-preprint-text: #c6c3bb;
-    --theme-badge-preprint-border: #44423c;
+    --theme-text-secondary: #bfbcb4;
+    --theme-text-muted: #939088;
+    --theme-border: #33312d;
+    --theme-hairline: rgba(240, 238, 230, .10);
+    --theme-button-text: #f0d7c7;
+    --theme-button-background: rgba(224, 139, 98, .11);
+    --theme-button-hover: rgba(224, 139, 98, .20);
+    --theme-badge-preprint-bg: transparent;
+    --theme-badge-preprint-text: #a9a69d;
+    --theme-badge-preprint-border: #43403a;
     --theme-toast-bg: #f0eee6;
     --theme-toast-text: #141413;
-    --theme-shadow: rgba(0, 0, 0, .28);
     --theme-teaser-filter: brightness(.92) contrast(1.03);
     --theme-map-opacity: .84;
-    --theme-elevation-1: 0 1px 2px rgba(0, 0, 0, .30), 0 1px 3px 1px rgba(0, 0, 0, .20);
-    --theme-elevation-2: 0 2px 4px rgba(0, 0, 0, .32), 0 3px 8px 2px rgba(0, 0, 0, .24);
-    --theme-elevation-3: 0 4px 8px rgba(0, 0, 0, .36), 0 8px 24px 4px rgba(0, 0, 0, .28);
+    --theme-map-filter: invert(.92) hue-rotate(180deg) saturate(.9) contrast(.94);
+    --theme-map-blend: lighten;
+    --theme-elevation-1: 0 1px 2px rgba(0, 0, 0, .28), 0 1px 3px rgba(0, 0, 0, .20);
+    --theme-elevation-2: 0 6px 16px rgba(0, 0, 0, .34), 0 1px 3px rgba(0, 0, 0, .22);
+    --theme-elevation-3: 0 16px 40px rgba(0, 0, 0, .52), 0 4px 12px rgba(0, 0, 0, .30);
   }
 }
 
 html[data-theme="dark"] {
   --theme-primary: #e08b62;
-  --theme-primary-hover: #edaa87;
-  --theme-primary-soft: #4a3125;
-  --theme-on-primary: #431708;
-  --theme-primary-container: #4e3226;
-  --theme-on-primary-container: #f4d3bf;
+  --theme-primary-hover: #f0a884;
+  --theme-primary-soft: rgba(224, 139, 98, .14);
+  --theme-on-primary: #3b1407;
+  --theme-primary-container: #492f23;
+  --theme-on-primary-container: #f5d8c6;
   --theme-background: #141413;
-  --theme-surface: #1f1e1c;
-  --theme-surface-container: #242320;
+  --theme-surface: #1d1c1a;
+  --theme-surface-container: #22211e;
+  --theme-surface-hover: rgba(224, 139, 98, .065);
+  --theme-glide-bg: rgba(224, 139, 98, .078);
+  --theme-ambient-glow: rgba(224, 139, 98, .07);
+  --theme-grain-opacity: .03;
   --theme-text: #f0eee6;
-  --theme-text-secondary: #c6c3bb;
-  --theme-text-muted: #a09d95;
-  --theme-border: #3c3a35;
-  --theme-button-text: #f4d3bf;
-  --theme-button-background: #4e3226;
-  --theme-button-hover: #5e4032;
-  --theme-badge-preprint-bg: #2a2926;
-  --theme-badge-preprint-text: #c6c3bb;
-  --theme-badge-preprint-border: #44423c;
+  --theme-text-secondary: #bfbcb4;
+  --theme-text-muted: #939088;
+  --theme-border: #33312d;
+  --theme-hairline: rgba(240, 238, 230, .10);
+  --theme-button-text: #f0d7c7;
+  --theme-button-background: rgba(224, 139, 98, .11);
+  --theme-button-hover: rgba(224, 139, 98, .20);
+  --theme-badge-preprint-bg: transparent;
+  --theme-badge-preprint-text: #a9a69d;
+  --theme-badge-preprint-border: #43403a;
   --theme-toast-bg: #f0eee6;
   --theme-toast-text: #141413;
-  --theme-shadow: rgba(0, 0, 0, .28);
   --theme-teaser-filter: brightness(.92) contrast(1.03);
   --theme-map-opacity: .84;
-  --theme-elevation-1: 0 1px 2px rgba(0, 0, 0, .30), 0 1px 3px 1px rgba(0, 0, 0, .20);
-  --theme-elevation-2: 0 2px 4px rgba(0, 0, 0, .32), 0 3px 8px 2px rgba(0, 0, 0, .24);
-  --theme-elevation-3: 0 4px 8px rgba(0, 0, 0, .36), 0 8px 24px 4px rgba(0, 0, 0, .28);
+  --theme-map-filter: invert(.92) hue-rotate(180deg) saturate(.9) contrast(.94);
+  --theme-map-blend: lighten;
+  --theme-elevation-1: 0 1px 2px rgba(0, 0, 0, .28), 0 1px 3px rgba(0, 0, 0, .20);
+  --theme-elevation-2: 0 6px 16px rgba(0, 0, 0, .34), 0 1px 3px rgba(0, 0, 0, .22);
+  --theme-elevation-3: 0 16px 40px rgba(0, 0, 0, .52), 0 4px 12px rgba(0, 0, 0, .30);
 }
 
-/* Smooth palette cross-fade on manual theme switch */
-html.theme-fade {
-  transition-property: var(--theme-color-properties);
-  transition-duration: 280ms;
-  transition-timing-function: var(--theme-ease-standard);
+/* View Transitions API — circular ripple palette reveal from the toggle button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-html.theme-fade-fallback body,
-html.theme-fade-fallback .pub-row,
-html.theme-fade-fallback .pub-mini,
-html.theme-fade-fallback .news-scroll,
-html.theme-fade-fallback .info-list {
-  transition: background-color 280ms var(--theme-ease-standard),
-    color 280ms var(--theme-ease-standard),
-    border-color 280ms var(--theme-ease-standard);
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Fallback cross-fade when View Transitions API is unavailable */
+html.theme-fade body,
+html.theme-fade .news-scroll,
+html.theme-fade .pub-row,
+html.theme-fade .pub-mini {
+  transition: background-color 240ms var(--theme-ease-standard),
+    color 240ms var(--theme-ease-standard),
+    border-color 240ms var(--theme-ease-standard);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.theme-fade,
-  html.theme-fade-fallback body,
-  html.theme-fade-fallback .pub-row,
-  html.theme-fade-fallback .pub-mini,
-  html.theme-fade-fallback .news-scroll,
-  html.theme-fade-fallback .info-list {
+  html.theme-fade body,
+  html.theme-fade .news-scroll,
+  html.theme-fade .pub-row,
+  html.theme-fade .pub-mini {
     transition: none !important;
   }
 }
