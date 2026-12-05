@@ -121,7 +121,6 @@
 .publications .pub-row .abbr .teaser-frame img.teaser {
   border: 0;
   border-radius: 0;
-  will-change: transform;
 }
 
 .publications .pub-row .abbr img.teaser.md-image-ready {
@@ -179,10 +178,12 @@
 }
 
 .publications .pub-row .title a,
-.publications .pub-row .title a:visited {
+.publications .pub-row .title a:visited,
+.publications .pub-mini-title,
+.publications .pub-mini-title:visited {
   color: var(--theme-text);
   text-decoration: none;
-  background-image: linear-gradient(color-mix(in srgb, var(--theme-primary) 65%, transparent), color-mix(in srgb, var(--theme-primary) 65%, transparent));
+  background-image: linear-gradient(color-mix(in srgb, var(--theme-primary) 62%, transparent), color-mix(in srgb, var(--theme-primary) 62%, transparent));
   background-position: 0% 100%;
   background-repeat: no-repeat;
   background-size: 0% 1px;
@@ -190,11 +191,13 @@
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   transition: color var(--theme-duration-fast) var(--theme-ease-standard),
-    background-size 320ms var(--theme-ease-silky);
+    background-size 310ms var(--theme-ease-silky);
 }
 
 .publications .pub-row .title a:hover,
-.publications .pub-row .title a:focus-visible {
+.publications .pub-row .title a:focus-visible,
+.publications .pub-mini-title:hover,
+.publications .pub-mini-title:focus-visible {
   color: var(--theme-primary);
   background-size: 100% 1px;
 }
@@ -392,31 +395,13 @@
   white-space: nowrap;
 }
 
-.publications .pub-mini-title,
-.publications .pub-mini-title:visited {
+.publications .pub-mini-title {
   grid-row: 1;
   justify-self: start;
-  color: var(--theme-text);
   font-size: 14px;
   font-weight: 550;
   line-height: 1.45;
   letter-spacing: -.01em;
-  text-decoration: none;
-  background-image: linear-gradient(color-mix(in srgb, var(--theme-primary) 60%, transparent), color-mix(in srgb, var(--theme-primary) 60%, transparent));
-  background-position: 0% 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  padding-bottom: 1px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: color var(--theme-duration-fast) var(--theme-ease-standard),
-    background-size 300ms var(--theme-ease-silky);
-}
-
-.publications .pub-mini-title:hover,
-.publications .pub-mini-title:focus-visible {
-  color: var(--theme-primary);
-  background-size: 100% 1px;
 }
 
 .publications .pub-mini-head {

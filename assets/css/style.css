@@ -16,6 +16,7 @@
 html {
   font-size: 16px;
   scrollbar-gutter: stable;
+  background-color: var(--theme-background);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -42,7 +43,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle cotton-paper grain (zero external requests, single rasterized GPU tile) */
+/* Subtle cotton-paper grain on desktop (disabled on mobile/touch to avoid GPU repaint jank) */
 body::after {
   content: "";
   position: fixed;
@@ -51,7 +52,14 @@ body::after {
   background-size: 180px 180px;
   opacity: var(--theme-grain-opacity);
   pointer-events: none;
+  contain: strict;
   z-index: 950;
+}
+
+@media (max-width: 960px), (pointer: coarse) {
+  body::after {
+    display: none;
+  }
 }
 
 ::selection {
@@ -67,14 +75,6 @@ body::after {
   vertical-align: -0.125em;
   fill: currentColor;
   flex-shrink: 0;
-}
-
-.icon-stroke {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* Custom semantic HTML tags (preserved for homepage conventions) */
@@ -297,7 +297,6 @@ header position {
 }
 
 header > a:not(.image),
-header address,
 header email {
   display: block;
   margin-top: 5px;
@@ -326,6 +325,8 @@ header > a:not(.image):hover {
   --mag-y: 0px;
   --lift-y: 0px;
   --press-scale: 1;
+  --mag-duration: 360ms;
+  --mag-ease: var(--theme-ease-spring);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -339,13 +340,12 @@ header > a:not(.image):hover {
   transform: translate3d(var(--mag-x), calc(var(--mag-y) + var(--lift-y)), 0) scale(var(--press-scale));
   transition: color var(--theme-duration-fast) var(--theme-ease-standard),
     background-color var(--theme-duration-fast) var(--theme-ease-standard),
-    transform 360ms var(--theme-ease-spring);
+    transform var(--mag-duration) var(--mag-ease);
 }
 
-.social-icons a.is-magnet {
-  transition: color var(--theme-duration-fast) var(--theme-ease-standard),
-    background-color var(--theme-duration-fast) var(--theme-ease-standard),
-    transform 90ms linear;
+.is-magnet {
+  --mag-duration: 90ms;
+  --mag-ease: linear;
 }
 
 .social-icons a:hover,
@@ -673,7 +673,6 @@ h2[id], h3[id], .pub-group[id] {
   transition: transform 280ms var(--theme-ease-silky),
     height 280ms var(--theme-ease-silky),
     opacity 180ms var(--theme-ease-standard);
-  will-change: transform, height, opacity;
 }
 
 .has-glide > li:hover,
@@ -932,27 +931,17 @@ h2[id], h3[id], .pub-group[id] {
   height: 24px;
   width: auto;
   margin-top: 1px;
+  padding: 1px;
   border-radius: 50%;
+  background: var(--theme-emblem-bg);
+  box-shadow: var(--theme-emblem-ring);
   object-fit: contain;
-  transition: transform 320ms var(--theme-ease-silky);
+  transition: transform 320ms var(--theme-ease-silky),
+    background-color 220ms var(--theme-ease-silky);
 }
 
 .editorial-list > li:hover .exp-logo {
   transform: scale(1.06);
-}
-
-html[data-theme="dark"] .exp-logo {
-  background: #f5f3ec;
-  padding: 1px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .exp-logo {
-    background: #f5f3ec;
-    padding: 1px;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
-  }
 }
 
 .exp-meta {
@@ -990,9 +979,9 @@ html[data-theme="dark"] .exp-logo {
 
 .service-row {
   display: grid;
-  grid-template-columns: 164px minmax(0, 1fr);
+  grid-template-columns: 152px minmax(0, 1fr);
   align-items: baseline;
-  gap: 4px 18px;
+  gap: 4px 16px;
 }
 
 .service-label {
@@ -1008,7 +997,7 @@ html[data-theme="dark"] .exp-logo {
 }
 
 .service-sep {
-  margin: 0 3px;
+  margin: 0 2px 0 0;
   color: var(--theme-text-muted);
   opacity: .55;
   user-select: none;
@@ -1071,6 +1060,8 @@ html[data-theme="dark"] .exp-logo {
   --mag-y: 0px;
   --lift-y: 0px;
   --press-scale: 1;
+  --mag-duration: 360ms;
+  --mag-ease: var(--theme-ease-spring);
   position: fixed;
   right: 24px;
   z-index: 40;
@@ -1082,6 +1073,8 @@ html[data-theme="dark"] .exp-logo {
   color: var(--theme-text-secondary);
   box-shadow: var(--theme-elevation-2);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1091,18 +1084,7 @@ html[data-theme="dark"] .exp-logo {
     background-color var(--theme-duration-fast) var(--theme-ease-standard),
     border-color var(--theme-duration-fast) var(--theme-ease-standard),
     box-shadow var(--theme-duration-medium) var(--theme-ease-standard),
-    transform 360ms var(--theme-ease-spring),
-    bottom 280ms var(--theme-ease-silky),
-    opacity 220ms var(--theme-ease-standard);
-}
-
-.theme-toggle.is-magnet,
-#back-to-top.is-magnet {
-  transition: color var(--theme-duration-fast) var(--theme-ease-standard),
-    background-color var(--theme-duration-fast) var(--theme-ease-standard),
-    border-color var(--theme-duration-fast) var(--theme-ease-standard),
-    box-shadow var(--theme-duration-medium) var(--theme-ease-standard),
-    transform 90ms linear,
+    transform var(--mag-duration) var(--mag-ease),
     bottom 280ms var(--theme-ease-silky),
     opacity 220ms var(--theme-ease-standard);
 }
@@ -1141,12 +1123,6 @@ html[data-theme="dark"] .exp-logo {
   height: calc(100% + 2px);
   transform: rotate(-90deg);
   pointer-events: none;
-}
-
-#back-to-top .btt-ring-track {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 1.8;
 }
 
 #back-to-top .btt-ring-fill {
@@ -1346,7 +1322,6 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
   background: var(--theme-surface);
   border: 1px solid var(--theme-hairline);
   filter: var(--theme-teaser-filter);
-  will-change: transform;
 }
 
 .md-lightbox-caption {
@@ -1455,7 +1430,6 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
   }
 
   header > a:not(.image),
-  header address,
   header email {
     display: inline-block;
     margin: 5px 8px 0;

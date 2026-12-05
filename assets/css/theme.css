@@ -13,24 +13,22 @@
   --theme-on-primary-container: #4a1c0b;
   --theme-background: #faf9f5;
   --theme-surface: #ffffff;
-  --theme-surface-container: #f2f0e8;
   --theme-surface-hover: rgba(176, 82, 47, .042);
   --theme-glide-bg: rgba(176, 82, 47, .052);
   --theme-ambient-glow: rgba(176, 82, 47, .058);
-  --theme-grain-opacity: .022;
+  --theme-grain-opacity: .024;
   --theme-text: #181715;
   --theme-text-secondary: #585651;
   --theme-text-muted: #84827a;
   --theme-border: #e4e1d8;
   --theme-hairline: rgba(24, 23, 21, .09);
-  --theme-button-text: #3e271d;
-  --theme-button-background: rgba(176, 82, 47, .06);
-  --theme-button-hover: rgba(176, 82, 47, .13);
   --theme-badge-preprint-bg: transparent;
   --theme-badge-preprint-text: #68665f;
   --theme-badge-preprint-border: #d5d1c6;
   --theme-toast-bg: #201f1d;
   --theme-toast-text: #f7f5ef;
+  --theme-emblem-bg: transparent;
+  --theme-emblem-ring: none;
 
   /* Media softening & map blending */
   --theme-teaser-filter: none;
@@ -38,24 +36,22 @@
   --theme-map-filter: none;
   --theme-map-blend: multiply;
 
-  /* Subtle elevation (used sparingly for floating controls, tooltips, modals) */
+  /* Subtle elevation (floating controls, tooltips, modals) */
   --theme-elevation-1: 0 1px 2px rgba(20, 19, 17, .05), 0 1px 3px rgba(20, 19, 17, .04);
   --theme-elevation-2: 0 4px 12px rgba(20, 19, 17, .07), 0 1px 3px rgba(20, 19, 17, .05);
   --theme-elevation-3: 0 12px 32px rgba(20, 19, 17, .14), 0 2px 8px rgba(20, 19, 17, .08);
 
-  /* Silky deceleration curves (compositor-friendly motion) */
+  /* Compositor-friendly motion curves */
   --theme-ease-standard: cubic-bezier(.2, 0, 0, 1);
   --theme-ease-silky: cubic-bezier(.22, 1, .36, 1);
   --theme-ease-out-expo: cubic-bezier(.16, 1, .3, 1);
   --theme-ease-spring: cubic-bezier(.22, 1.12, .36, 1);
   --theme-duration-fast: 160ms;
   --theme-duration-medium: 280ms;
-  --theme-duration-slow: 460ms;
 
   /* Shape scale */
   --theme-radius-sm: 6px;
   --theme-radius-md: 10px;
-  --theme-radius-lg: 14px;
   --theme-radius-full: 999px;
 }
 
@@ -69,24 +65,20 @@
     --theme-on-primary-container: #f5d8c6;
     --theme-background: #141413;
     --theme-surface: #1d1c1a;
-    --theme-surface-container: #22211e;
     --theme-surface-hover: rgba(224, 139, 98, .065);
     --theme-glide-bg: rgba(224, 139, 98, .078);
     --theme-ambient-glow: rgba(224, 139, 98, .07);
-    --theme-grain-opacity: .03;
     --theme-text: #f0eee6;
     --theme-text-secondary: #bfbcb4;
     --theme-text-muted: #939088;
     --theme-border: #33312d;
     --theme-hairline: rgba(240, 238, 230, .10);
-    --theme-button-text: #f0d7c7;
-    --theme-button-background: rgba(224, 139, 98, .11);
-    --theme-button-hover: rgba(224, 139, 98, .20);
-    --theme-badge-preprint-bg: transparent;
     --theme-badge-preprint-text: #a9a69d;
     --theme-badge-preprint-border: #43403a;
     --theme-toast-bg: #f0eee6;
     --theme-toast-text: #141413;
+    --theme-emblem-bg: #f5f3ec;
+    --theme-emblem-ring: 0 0 0 1px rgba(255, 255, 255, .14);
     --theme-teaser-filter: brightness(.92) contrast(1.03);
     --theme-map-opacity: .84;
     --theme-map-filter: invert(.92) hue-rotate(180deg) saturate(.9) contrast(.94);
@@ -106,24 +98,20 @@ html[data-theme="dark"] {
   --theme-on-primary-container: #f5d8c6;
   --theme-background: #141413;
   --theme-surface: #1d1c1a;
-  --theme-surface-container: #22211e;
   --theme-surface-hover: rgba(224, 139, 98, .065);
   --theme-glide-bg: rgba(224, 139, 98, .078);
   --theme-ambient-glow: rgba(224, 139, 98, .07);
-  --theme-grain-opacity: .03;
   --theme-text: #f0eee6;
   --theme-text-secondary: #bfbcb4;
   --theme-text-muted: #939088;
   --theme-border: #33312d;
   --theme-hairline: rgba(240, 238, 230, .10);
-  --theme-button-text: #f0d7c7;
-  --theme-button-background: rgba(224, 139, 98, .11);
-  --theme-button-hover: rgba(224, 139, 98, .20);
-  --theme-badge-preprint-bg: transparent;
   --theme-badge-preprint-text: #a9a69d;
   --theme-badge-preprint-border: #43403a;
   --theme-toast-bg: #f0eee6;
   --theme-toast-text: #141413;
+  --theme-emblem-bg: #f5f3ec;
+  --theme-emblem-ring: 0 0 0 1px rgba(255, 255, 255, .14);
   --theme-teaser-filter: brightness(.92) contrast(1.03);
   --theme-map-opacity: .84;
   --theme-map-filter: invert(.92) hue-rotate(180deg) saturate(.9) contrast(.94);
@@ -133,36 +121,55 @@ html[data-theme="dark"] {
   --theme-elevation-3: 0 16px 40px rgba(0, 0, 0, .52), 0 4px 12px rgba(0, 0, 0, .30);
 }
 
-/* View Transitions API — circular ripple palette reveal from the toggle button */
+/* View Transitions API — circular ripple palette reveal (desktop fine-pointer only) */
+::view-transition-group(root) { animation: none; }
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  height: auto;
 }
 
-::view-transition-old(root) {
-  z-index: 1;
-}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
 
-::view-transition-new(root) {
-  z-index: 9999;
-}
-
-/* Fallback cross-fade when View Transitions API is unavailable */
+/* Smooth GPU-light palette cross-fade (mobile/touch & non-VT browsers) */
+html.theme-fade,
 html.theme-fade body,
-html.theme-fade .news-scroll,
-html.theme-fade .pub-row,
-html.theme-fade .pub-mini {
-  transition: background-color 240ms var(--theme-ease-standard),
-    color 240ms var(--theme-ease-standard),
-    border-color 240ms var(--theme-ease-standard);
+html.theme-fade h1,
+html.theme-fade h2,
+html.theme-fade h3,
+html.theme-fade p,
+html.theme-fade a,
+html.theme-fade position,
+html.theme-fade .section-heading,
+html.theme-fade .news-scroll li,
+html.theme-fade .news-date,
+html.theme-fade .pub-group,
+html.theme-fade .publications ol.bibliography > li,
+html.theme-fade .pub-mini-list,
+html.theme-fade .pub-mini,
+html.theme-fade .pub-mini-badge,
+html.theme-fade .pub-row .abbr .badge,
+html.theme-fade .pub-row .abbr .teaser-frame,
+html.theme-fade .pub-row .author,
+html.theme-fade .pub-summary,
+html.theme-fade .editorial-list > li,
+html.theme-fade .exp-meta,
+html.theme-fade .exp-period,
+html.theme-fade .exp-logo,
+html.theme-fade .service-body,
+html.theme-fade .site-footer {
+  transition: background-color 220ms var(--theme-ease-silky),
+    color 220ms var(--theme-ease-silky),
+    border-color 220ms var(--theme-ease-silky);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.theme-fade,
   html.theme-fade body,
-  html.theme-fade .news-scroll,
-  html.theme-fade .pub-row,
-  html.theme-fade .pub-mini {
+  html.theme-fade * {
     transition: none !important;
   }
 }

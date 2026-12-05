@@ -7,6 +7,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta id="theme-color-meta" name="theme-color" content="#faf9f5">
   <meta name="description"
     content="Xin Zhou, Ph.D. student at HUST. Research in 3D vision, autonomous driving, and generative models.">
   <meta name="keywords" content="Xin Zhou, HUST, 3D vision, autonomous driving, generative models">
@@ -30,6 +31,9 @@
     try {
       var savedTheme = localStorage.getItem('theme');
       if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+      var darkNow = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var tc = document.getElementById('theme-color-meta');
+      if (tc && darkNow) tc.setAttribute('content', '#141413');
     } catch (e) { /* Fall back to system preference. */ }
   </script>
 
@@ -43,20 +47,10 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Newsreader:opsz,wght@6..72,500..600&display=swap">
   </noscript>
 
-  <link rel="stylesheet" href="./assets/css/theme.css?v=20261204d">
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261204d">
-  <link rel="stylesheet" href="./assets/css/publications.css?v=20261204d">
+  <link rel="stylesheet" href="./assets/css/theme.css?v=20261205b">
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261205b">
+  <link rel="stylesheet" href="./assets/css/publications.css?v=20261205b">
 
-  <script>
-    var _hmt = _hmt || [];
-    (function () {
-      var hm = document.createElement("script");
-      hm.async = true;
-      hm.src = "https://hm.baidu.com/hm.js?8bb4117336e563b369026cb2d7fc4018";
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(hm, s);
-    })();
-  </script>
   <meta name="google-site-verification" content="e0AXcxX9VKIaXGKKUVYr8Oi-3GYY7ZU8JATOZz0XhOI" />
 </head>
 
@@ -304,7 +298,7 @@
               <div class="pub-row">
                 <div class="col-sm-3 abbr">
                   <div class="teaser-frame">
-                    <img src="./assets/img/HERMES++.jpg" class="teaser img-fluid z-depth-1" width="1600" height="988"
+                    <img src="./assets/img/HERMES++.jpg" class="teaser img-fluid z-depth-1" width="1200" height="741"
                       loading="lazy" decoding="async"
                       alt="HERMES++ framework for scene generation and understanding" />
                   </div>
@@ -499,7 +493,7 @@
               <div class="pub-row">
                 <div class="col-sm-3 abbr">
                   <div class="teaser-frame">
-                    <img src="./assets/img/DAPT.jpg" class="teaser img-fluid z-depth-1" width="1292" height="839"
+                    <img src="./assets/img/DAPT.jpg" class="teaser img-fluid z-depth-1" width="1100" height="714"
                       loading="lazy" decoding="async"
                       alt="DAPT dynamic adapter and prompt tuning architecture" />
                   </div>
@@ -533,7 +527,7 @@
               <div class="pub-row">
                 <div class="col-sm-3 abbr">
                   <div class="teaser-frame">
-                    <img src="./assets/img/pointmamba.jpg" class="teaser img-fluid z-depth-1" width="1500" height="475"
+                    <img src="./assets/img/pointmamba.jpg" class="teaser img-fluid z-depth-1" width="1200" height="380"
                       loading="lazy" decoding="async"
                       alt="PointMamba state space model pipeline for point cloud analysis" />
                   </div>
@@ -650,13 +644,13 @@
         <li class="service-row">
           <span class="service-label">Conference Reviewer</span>
           <div class="service-body">
-            CVPR <span class="service-sep">·</span> ICCV <span class="service-sep">·</span> ECCV <span class="service-sep">·</span> NeurIPS <span class="service-sep">·</span> ICML <span class="service-sep">·</span> ICLR <span class="service-sep">·</span> AAAI <span class="service-sep">·</span> ICRA <span class="service-sep">·</span> WACV <span class="service-sep">·</span> ACCV
+            CVPR&#160;<span class="service-sep">·</span> ICCV&#160;<span class="service-sep">·</span> ECCV&#160;<span class="service-sep">·</span> NeurIPS&#160;<span class="service-sep">·</span> ICML&#160;<span class="service-sep">·</span> ICLR&#160;<span class="service-sep">·</span> AAAI&#160;<span class="service-sep">·</span> ICRA&#160;<span class="service-sep">·</span> WACV&#160;<span class="service-sep">·</span> ACCV
           </div>
         </li>
         <li class="service-row">
           <span class="service-label">Journal Reviewer</span>
           <div class="service-body">
-            TPAMI <span class="service-sep">·</span> IJCV <span class="service-sep">·</span> TNNLS <span class="service-sep">·</span> PR <span class="service-sep">·</span> RA&#8209;L <span class="service-sep">·</span> TMLR <span class="service-sep">·</span> SCIS <span class="service-sep">·</span> IJDE
+            TPAMI&#160;<span class="service-sep">·</span> IJCV&#160;<span class="service-sep">·</span> TNNLS&#160;<span class="service-sep">·</span> PR&#160;<span class="service-sep">·</span> RA&#8209;L&#160;<span class="service-sep">·</span> TMLR&#160;<span class="service-sep">·</span> SCIS&#160;<span class="service-sep">·</span> IJDE
           </div>
         </li>
         <li class="service-row">
@@ -687,7 +681,6 @@
 
   <button type="button" id="back-to-top" class="back-to-top hidden" aria-label="Back to top" tabindex="-1">
     <svg class="btt-ring" viewBox="0 0 44 44" aria-hidden="true">
-      <circle class="btt-ring-track" cx="22" cy="22" r="20.5"/>
       <circle class="btt-ring-fill" cx="22" cy="22" r="20.5"/>
     </svg>
     <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
@@ -703,7 +696,7 @@
       </button>
       <h3 id="wechat-modal-title">WeChat</h3>
       <p id="wechat-modal-description">扫码添加微信，申请好友时请说明来意<br>Scan to add me on WeChat — please introduce yourself</p>
-      <img src="./assets/img/wechat.jpg" alt="WeChat QR code" width="942" height="1055" loading="lazy"
+      <img src="./assets/img/wechat.jpg" alt="WeChat QR code" width="560" height="627" loading="lazy"
         decoding="async" />
     </div>
   </div>
@@ -725,7 +718,7 @@
     <span class="md-toast-text"></span>
   </div>
 
-  <script src="./assets/js/main.js?v=20261204c" defer></script>
+  <script src="./assets/js/main.js?v=20261205b" defer></script>
 </body>
 
 </html>
