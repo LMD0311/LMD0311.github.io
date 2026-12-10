@@ -32,6 +32,7 @@
 
   /* Media softening & map blending */
   --theme-teaser-filter: none;
+  --theme-pixel-icon-filter: none;
   --theme-map-opacity: .92;
   --theme-map-filter: none;
   --theme-map-blend: multiply;
@@ -80,6 +81,7 @@
     --theme-emblem-bg: #f5f3ec;
     --theme-emblem-ring: 0 0 0 1px rgba(255, 255, 255, .14);
     --theme-teaser-filter: brightness(.92) contrast(1.03);
+    --theme-pixel-icon-filter: brightness(1.06) drop-shadow(0 0 1px rgba(240, 238, 230, .28));
     --theme-map-opacity: .84;
     --theme-map-filter: invert(.92) hue-rotate(180deg) saturate(.9) contrast(.94);
     --theme-map-blend: lighten;
@@ -113,6 +115,7 @@ html[data-theme="dark"] {
   --theme-emblem-bg: #f5f3ec;
   --theme-emblem-ring: 0 0 0 1px rgba(255, 255, 255, .14);
   --theme-teaser-filter: brightness(.92) contrast(1.03);
+  --theme-pixel-icon-filter: brightness(1.06) drop-shadow(0 0 1px rgba(240, 238, 230, .28));
   --theme-map-opacity: .84;
   --theme-map-filter: invert(.92) hue-rotate(180deg) saturate(.9) contrast(.94);
   --theme-map-blend: lighten;

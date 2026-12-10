@@ -19,11 +19,11 @@
   border-top: 1px solid var(--theme-hairline);
 }
 
-/* Clean editorial eyebrow heading — no gimmick icons or hover pill bounce */
+/* Clean editorial eyebrow heading with bespoke 16-bit pixel research emblems */
 .publications .pub-group-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   margin: 0 0 14px;
   color: var(--theme-text-muted);
   font-size: 12.5px;
@@ -32,7 +32,7 @@
   letter-spacing: .08em;
 }
 
-.publications .pub-group-title::before {
+.publications .pub-group-title:not(:has(.pub-group-icon))::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -40,6 +40,25 @@
   background: var(--theme-primary);
   opacity: .8;
   flex: none;
+}
+
+.publications .pub-group-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: var(--theme-pixel-icon-filter);
+  transform: translateY(-1px);
+  transition: transform 280ms var(--theme-ease-spring);
+}
+
+@media (hover: hover) {
+  .publications .pub-group-title:hover .pub-group-icon {
+    transform: translateY(-3px) scale(1.08);
+  }
 }
 
 /* Featured publication rows — directly on warm paper, mercury-smooth glide hover */
