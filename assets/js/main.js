@@ -497,21 +497,10 @@
   }());
 
   /* ------------------------------------------------------------
-   * 5. Silky FLIP Publication Figure Lightbox + Teaser Fade-In
+   * 5. Publication Figure Lightbox
    * ------------------------------------------------------------ */
   (function initFigureLightbox() {
     var teasers = document.querySelectorAll('.publications .pub-row img.teaser');
-    Array.prototype.forEach.call(teasers, function (img) {
-      var reveal = function () {
-        window.requestAnimationFrame(function () { img.classList.add('md-image-ready'); });
-      };
-      if (img.complete) reveal();
-      else {
-        img.addEventListener('load', reveal, { once: true });
-        img.addEventListener('error', reveal, { once: true });
-      }
-    });
-
     var modal = document.getElementById('figure-modal');
     if (!modal || !teasers.length) return;
 
@@ -638,9 +627,19 @@
 
     var toggle = document.getElementById('news-toggle');
     var toggleLabel = toggle && toggle.querySelector('.news-toggle-label');
-    var itemCount = newsScroll.querySelectorAll('li').length;
+    var items = newsScroll.querySelectorAll('li');
     var isExpanded = false;
     var transitionTimer = 0;
+
+    // Fit complete entries even when the text reflows after fonts load.
+    function sizePreview() {
+      var count = window.matchMedia('(max-width: 640px)').matches ? 3 : 5;
+      var last = items[Math.min(count, items.length) - 1];
+      if (last) {
+        newsScroll.style.setProperty('--news-preview-height', (last.offsetTop + last.offsetHeight) + 'px');
+      }
+      syncNewsFades();
+    }
 
     function syncNewsFades() {
       if (isExpanded) { newsFrame.classList.add('at-top', 'at-bottom'); return; }
@@ -654,7 +653,7 @@
     function updateLabel() {
       if (!toggle || !toggleLabel) return;
       toggle.setAttribute('aria-expanded', String(isExpanded));
-      toggleLabel.textContent = isExpanded ? 'Compact' : 'Show all (' + itemCount + ')';
+      toggleLabel.textContent = isExpanded ? 'Show less' : 'Show all (' + items.length + ')';
     }
 
     if (toggle) {
@@ -665,6 +664,7 @@
         updateLabel();
 
         if (reducedMotionQuery.matches) {
+          newsFrame.classList.remove('is-toggling');
           newsFrame.classList.toggle('is-expanded', isExpanded);
           newsScroll.style.maxHeight = isExpanded ? 'none' : '';
           if (!isExpanded) newsScroll.scrollTop = 0;
@@ -673,36 +673,28 @@
           return;
         }
 
-        if (isExpanded) {
-          newsScroll.style.maxHeight = newsScroll.clientHeight + 'px';
-          newsFrame.classList.add('is-expanded');
-          void newsScroll.offsetHeight;
-          newsScroll.style.maxHeight = newsScroll.scrollHeight + 'px';
+        newsScroll.style.maxHeight = newsScroll.clientHeight + 'px';
+        newsFrame.classList.toggle('is-expanded', isExpanded);
+        newsFrame.classList.add('is-toggling');
+        void newsScroll.offsetHeight;
+        newsScroll.style.maxHeight = isExpanded ? newsScroll.scrollHeight + 'px' : '';
+        if (!isExpanded) newsScroll.scrollTo({ top: 0, behavior: 'smooth' });
+        transitionTimer = window.setTimeout(function () {
+          newsFrame.classList.remove('is-toggling');
+          if (isExpanded) newsScroll.style.maxHeight = 'none';
           syncNewsFades();
-          transitionTimer = window.setTimeout(function () {
-            if (isExpanded) newsScroll.style.maxHeight = 'none';
-            scheduleMeasure();
-          }, 460);
-        } else {
-          newsScroll.style.maxHeight = newsScroll.scrollHeight + 'px';
-          void newsScroll.offsetHeight;
-          newsFrame.classList.remove('is-expanded');
-          newsScroll.style.maxHeight = (window.innerWidth <= 640 ? 320 : 286) + 'px';
-          newsScroll.scrollTo({ top: 0, behavior: 'smooth' });
-          transitionTimer = window.setTimeout(function () {
-            if (!isExpanded) {
-              newsScroll.style.maxHeight = '';
-              syncNewsFades();
-              scheduleMeasure();
-            }
-          }, 460);
-        }
+          scheduleMeasure();
+        }, 460);
       });
     }
 
     newsScroll.addEventListener('scroll', syncNewsFades, { passive: true });
-    resizeCallbacks.push(syncNewsFades);
-    syncNewsFades();
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(sizePreview).observe(newsScroll.querySelector('ul'));
+    } else {
+      resizeCallbacks.push(sizePreview);
+    }
+    sizePreview();
   }());
 
   /* ------------------------------------------------------------

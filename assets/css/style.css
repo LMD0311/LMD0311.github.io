@@ -40,7 +40,7 @@ body {
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Subtle cotton-paper grain on desktop (disabled on mobile/touch to avoid GPU repaint jank) */
@@ -228,10 +228,10 @@ img {
 
 /* Two-column editorial grid */
 .wrapper {
-  width: min(1100px, calc(100% - 64px));
+  width: min(1100px, calc(100% - 128px));
   display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
-  gap: 64px;
+  grid-template-columns: clamp(216px, 20vw, 236px) minmax(0, 1fr);
+  gap: clamp(32px, 100vw - 1140px, 64px);
   margin: 0 auto;
 }
 
@@ -258,6 +258,7 @@ header > :nth-child(6) { animation-delay: 175ms; }
 
 .image.avatar {
   display: inline-block;
+  vertical-align: top;
   border-radius: 50%;
   line-height: 0;
   text-decoration: none;
@@ -282,8 +283,8 @@ header > :nth-child(6) { animation-delay: 175ms; }
 }
 
 header h1 {
-  margin: 16px 0 4px;
-  font-size: 30px;
+  margin: 18px 0 4px;
+  font-size: 34px;
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -303,6 +304,7 @@ header email {
   color: var(--theme-text-muted);
   font-size: 13px;
   line-height: 1.48;
+  text-wrap: balance;
   text-decoration: none;
 }
 
@@ -473,9 +475,9 @@ header > a:not(.image):hover {
   position: relative;
   display: block;
   padding: 6px 8px;
-  color: var(--theme-text-muted);
-  font-size: 13.5px;
-  font-weight: 450;
+  color: var(--theme-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.4;
   text-decoration: none;
   transition: color var(--theme-duration-fast) var(--theme-ease-standard),
@@ -492,24 +494,18 @@ header > a:not(.image):hover {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding-left: 12px;
+  padding-left: 16px;
   margin: 2px 0 4px;
 }
 
 .profile-nav .nav-sub a {
   padding: 4px 8px;
   font-size: 12.5px;
+  font-weight: 400;
   color: var(--theme-text-muted);
 }
 
 @media screen and (min-width: 961px) {
-  header {
-    position: fixed;
-    top: 36px;
-    left: max(32px, calc(50% - 550px));
-    width: 236px;
-  }
-
   section {
     grid-column: 2;
     min-width: 0;
@@ -561,8 +557,12 @@ section {
 }
 
 section > p {
-  margin-bottom: 16px;
-  color: var(--theme-text);
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+#about-me + p {
+  font-size: 16px;
 }
 
 .research-profile {
@@ -576,9 +576,9 @@ section > p {
 /* Editorial section headings — full-width hairline divider */
 section > h2,
 .section-heading {
-  margin-top: 46px;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
+  margin-top: 40px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--theme-hairline);
 }
 
@@ -588,7 +588,7 @@ section > h2:first-child {
 
 section > h2,
 .section-heading h2 {
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -613,7 +613,7 @@ h2[id], h3[id], .pub-group[id] {
   margin-left: 10px;
   color: var(--theme-text-muted);
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   vertical-align: middle;
@@ -629,9 +629,9 @@ h2[id], h3[id], .pub-group[id] {
   border: 0;
   border-radius: var(--theme-radius-full);
   background: transparent;
-  color: var(--theme-text-muted);
+  color: var(--theme-primary);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
@@ -643,7 +643,7 @@ h2[id], h3[id], .pub-group[id] {
 
 .news-toggle:hover,
 .news-toggle:focus-visible {
-  color: var(--theme-primary);
+  color: var(--theme-primary-hover);
   background: var(--theme-primary-soft);
 }
 
@@ -742,7 +742,7 @@ h2[id], h3[id], .pub-group[id] {
   position: absolute;
   left: 0;
   right: 8px;
-  height: 28px;
+  height: 14px;
   z-index: 1;
   pointer-events: none;
   opacity: 0;
@@ -770,12 +770,15 @@ h2[id], h3[id], .pub-group[id] {
 }
 
 .news-scroll {
-  max-height: 286px;
+  max-height: var(--news-preview-height, 286px);
   overflow-y: auto;
-  padding: 0 10px 0 8px;
-  margin-left: -8px;
+  padding-inline: 8px;
+  margin-inline: -8px;
   scrollbar-width: thin;
   scrollbar-color: var(--theme-border) transparent;
+}
+
+.news-frame.is-toggling .news-scroll {
   transition: max-height 440ms var(--theme-ease-silky);
 }
 
@@ -815,20 +818,16 @@ h2[id], h3[id], .pub-group[id] {
   grid-template-columns: 76px minmax(0, 1fr);
   align-items: baseline;
   gap: 4px 14px;
-  padding: 8px 8px;
+  padding: 7px 8px;
   margin: 0 -8px;
   border-radius: var(--theme-radius-sm);
-  border-bottom: 1px solid var(--theme-hairline);
   overflow-wrap: anywhere;
+  text-wrap: pretty;
   transition: background-color var(--theme-duration-fast) var(--theme-ease-standard);
 }
 
 .news-scroll li:hover {
   background: var(--theme-surface-hover);
-}
-
-.news-scroll li:last-child {
-  border-bottom: 0;
 }
 
 .news-date {
@@ -891,9 +890,7 @@ h2[id], h3[id], .pub-group[id] {
 .editorial-list > li {
   position: relative;
   z-index: 1;
-  padding: 12px 10px;
-  margin: 0 -10px;
-  border-radius: var(--theme-radius-sm);
+  padding: 12px 0;
   border-bottom: 1px solid var(--theme-hairline);
   transition: background-color var(--theme-duration-fast) var(--theme-ease-standard);
 }
@@ -917,11 +914,13 @@ h2[id], h3[id], .pub-group[id] {
   min-width: 0;
   font-size: 14.5px;
   color: var(--theme-text);
+  text-wrap: pretty;
 }
 
 .exp-with-logo {
   display: flex;
   align-items: flex-start;
+  align-self: flex-start;
   gap: 9px;
 }
 
@@ -1147,6 +1146,13 @@ html[data-theme="dark"] .footer-diorama .diorama-night {
 @media screen and (min-width: 961px) {
   body.fab-collapsed .theme-toggle {
     bottom: 24px;
+  }
+}
+
+@media screen and (min-width: 961px) and (max-width: 1260px) {
+  .theme-toggle,
+  #back-to-top {
+    right: 12px;
   }
 }
 
@@ -1461,6 +1467,27 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
 }
 
 /* Responsive layouts */
+@media screen and (min-width: 961px) and (max-height: 660px) {
+  header {
+    top: 0;
+    padding-bottom: 8px;
+  }
+
+  .profile-nav {
+    margin-top: 14px;
+  }
+
+  section {
+    padding-top: 20px;
+  }
+}
+
+@media screen and (min-width: 961px) and (max-height: 590px) {
+  header {
+    position: static;
+  }
+}
+
 @media print, screen and (max-width: 960px) {
   .wrapper {
     display: block;
@@ -1471,13 +1498,18 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
 
   header {
     position: static;
-    padding: 32px 0 18px;
+    padding: 28px 0 10px;
     text-align: center;
   }
 
   .image.avatar img {
-    width: 108px;
-    height: 108px;
+    width: 90px;
+    height: 90px;
+  }
+
+  header h1 {
+    margin: 12px 0 2px;
+    font-size: 30px;
   }
 
   header > a:not(.image),
@@ -1489,6 +1521,7 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
   .social-icons {
     justify-content: center;
     margin-left: 0;
+    margin-top: 10px;
   }
 
   .profile-nav {
@@ -1496,7 +1529,7 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 4px 10px;
-    margin-top: 18px;
+    margin-top: 8px;
   }
 
   .profile-nav .nav-sub {
@@ -1543,9 +1576,21 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
     padding-bottom: 84px;
   }
 
+  .profile-nav {
+    max-width: 440px;
+    margin-inline: auto;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .profile-nav a {
+    padding: 10px 3px;
+    font-size: clamp(12px, 3.4vw, 14px);
+  }
+
   section > h2,
   .section-heading h2 {
-    font-size: 22px;
+    font-size: 23px;
   }
 
   section > h2,
@@ -1554,27 +1599,23 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
   }
 
   .section-heading h2 .publication-note {
-    margin-left: 6px;
-    font-size: 10.5px;
-  }
-
-  .news-toggle {
+    display: block;
+    margin: 5px 0 0;
     font-size: 11.5px;
-    padding: 4px 8px;
-    margin-right: -8px;
   }
 
-  .news-scroll {
-    max-height: 320px;
-    padding: 0 4px 0 6px;
-    margin-left: -6px;
+  .section-heading {
+    gap: 8px;
+  }
+
+  .news-toggle,
+  .full-list {
+    font-size: 12px;
   }
 
   .news-scroll li {
     grid-template-columns: 68px minmax(0, 1fr);
     gap: 2px 10px;
-    padding: 7px 6px;
-    margin: 0 -6px;
   }
 
   .news-date {
@@ -1599,8 +1640,7 @@ html[data-theme="dark"] .theme-toggle .md-icon-moon {
   }
 
   .editorial-list > li {
-    padding: 11px 6px;
-    margin: 0 -6px;
+    padding-block: 11px;
   }
 
   .exp-row,

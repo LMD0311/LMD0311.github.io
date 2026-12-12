@@ -19,17 +19,15 @@
   border-top: 1px solid var(--theme-hairline);
 }
 
-/* Clean editorial eyebrow heading with bespoke 16-bit pixel research emblems */
+/* Research groups */
 .publications .pub-group-title {
   display: flex;
   align-items: center;
   gap: 9px;
-  margin: 0 0 14px;
-  color: var(--theme-text-muted);
-  font-size: 12.5px;
+  margin: 0 0 4px;
+  color: var(--theme-text-secondary);
+  font-size: 15px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .08em;
 }
 
 .publications .pub-group-title:not(:has(.pub-group-icon))::before {
@@ -43,8 +41,8 @@
 }
 
 .publications .pub-group-icon {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex: none;
   display: block;
   object-fit: contain;
@@ -130,9 +128,7 @@
   border-radius: var(--theme-radius-md);
   filter: var(--theme-teaser-filter);
   cursor: zoom-in;
-  opacity: 0;
-  transition: opacity var(--theme-duration-medium) var(--theme-ease-standard),
-    transform 460ms var(--theme-ease-silky),
+  transition: transform 460ms var(--theme-ease-silky),
     border-color var(--theme-duration-fast) var(--theme-ease-standard),
     box-shadow 340ms var(--theme-ease-silky);
 }
@@ -140,10 +136,6 @@
 .publications .pub-row .abbr .teaser-frame img.teaser {
   border: 0;
   border-radius: 0;
-}
-
-.publications .pub-row .abbr img.teaser.md-image-ready {
-  opacity: 1;
 }
 
 @media (hover: hover) {
@@ -170,9 +162,9 @@
   padding: 3px 9px;
   border: 1px solid transparent;
   border-radius: var(--theme-radius-full);
-  background: var(--theme-primary);
-  color: var(--theme-on-primary);
-  font-size: 11px;
+  background: var(--theme-primary-soft);
+  color: var(--theme-primary-hover);
+  font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
@@ -190,10 +182,11 @@
 
 .publications .pub-row .title {
   margin: 0 0 6px;
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 600;
   line-height: 1.42;
   letter-spacing: -.015em;
+  text-wrap: pretty;
 }
 
 .publications .pub-row .title a,
@@ -226,6 +219,7 @@
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--theme-text-secondary);
+  text-wrap: pretty;
 }
 
 .publications .pub-row .publication-version .version-label {
@@ -239,58 +233,55 @@
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--theme-text-secondary);
+  text-wrap: pretty;
 }
 
+.publications .pub-mini-authors u,
 .publications .pub-row .author u {
+  white-space: nowrap;
   text-decoration-color: color-mix(in srgb, var(--theme-text) 40%, transparent);
   text-underline-offset: 2px;
   color: var(--theme-text);
 }
 
-/* Lightweight editorial action pills */
+/* Inline resource links */
 .publications .links {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  text-wrap: balance;
 }
 
-.publications .links a.btn,
-.publications .links a.btn:visited {
+.publications .links a.btn {
   display: inline-flex;
   align-items: center;
+  vertical-align: middle;
   gap: 5px;
-  height: 27px;
-  min-height: 27px;
-  padding: 0 11px;
-  border: 1px solid var(--theme-border);
-  border-radius: var(--theme-radius-full);
-  background: var(--theme-surface);
-  color: var(--theme-text-secondary);
-  font-size: 12px;
+  min-height: 30px;
+  color: var(--theme-primary);
   font-weight: 500;
   line-height: 1;
   text-decoration: none;
-  transition: color var(--theme-duration-fast) var(--theme-ease-standard),
-    background-color var(--theme-duration-fast) var(--theme-ease-standard),
-    border-color var(--theme-duration-fast) var(--theme-ease-standard),
-    transform 240ms var(--theme-ease-silky);
+  white-space: nowrap;
+}
+
+.publications .links a.btn:not(:last-child) {
+  margin-right: clamp(9px, 2.5vw, 15px);
 }
 
 .publications .links a.btn .icon {
-  width: 12px;
-  height: 12px;
-  opacity: .78;
+  width: 14px;
+  height: 14px;
+  opacity: .9;
+}
+
+.publications .links a.btn-star {
+  color: var(--theme-text-secondary);
 }
 
 .publications .links a.btn:hover,
 .publications .links a.btn:focus-visible {
-  color: var(--theme-primary);
-  background: var(--theme-primary-soft);
-  border-color: color-mix(in srgb, var(--theme-primary) 38%, transparent);
-  transform: translateY(-1px);
-  text-decoration: none;
+  color: var(--theme-primary-hover);
+  text-decoration: underline;
 }
 
 .publications .links a.btn:hover .icon {
@@ -306,13 +297,8 @@
   transform: rotate(-14deg) scale(1.16);
 }
 
-.publications .links a.btn:active {
-  transform: translateY(0) scale(.97);
-}
-
-/* Combined star pill */
+/* Combined star counts */
 .publications .links a.btn.star-multi {
-  white-space: nowrap;
   gap: 4px;
 }
 
@@ -321,12 +307,13 @@
   opacity: .5;
 }
 
-/* Clean editorial summary line (no AI gray-box left-border callout) */
+/* Publication summaries */
 .publications .pub-row .pub-summary {
-  margin-top: 9px;
+  margin-top: 5px;
   color: var(--theme-text-secondary);
   font-size: 13.5px;
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .publications .pub-row .pub-summary > span {
@@ -339,7 +326,7 @@
   font-weight: 600;
 }
 
-/* Compact co-authored publication index — sleek hairline list with glide & left accent */
+/* Compact co-authored publication index */
 .publications .pub-mini-list {
   position: relative;
   list-style: none;
@@ -361,35 +348,13 @@
   grid-template-columns: 78px minmax(0, 1fr);
   align-items: baseline;
   gap: 2px 14px;
-  padding: 10px 12px;
-  margin: 0 -12px;
-  border-radius: var(--theme-radius-sm);
+  padding: 12px 0;
   border-bottom: 1px solid var(--theme-hairline);
   transition: background-color 200ms var(--theme-ease-standard);
 }
 
-.publications .pub-mini::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 9px;
-  bottom: 9px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--theme-primary);
-  opacity: 0;
-  transform: scaleY(.4);
-  transition: opacity 200ms var(--theme-ease-standard),
-    transform 280ms var(--theme-ease-silky);
-}
-
 .publications .pub-mini:hover {
   background: var(--theme-surface-hover);
-}
-
-.publications .pub-mini:hover::before {
-  opacity: .85;
-  transform: scaleY(1);
 }
 
 .publications .pub-mini:last-child {
@@ -403,8 +368,8 @@
   padding: 2px 6px;
   border: 1px solid transparent;
   border-radius: var(--theme-radius-full);
-  background: var(--theme-primary-container);
-  color: var(--theme-on-primary-container);
+  background: var(--theme-primary-soft);
+  color: var(--theme-primary-hover);
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -421,6 +386,7 @@
   font-weight: 550;
   line-height: 1.45;
   letter-spacing: -.01em;
+  text-wrap: pretty;
 }
 
 .publications .pub-mini-head {
@@ -449,16 +415,17 @@
   color: var(--theme-text-muted);
   font-size: 12.5px;
   line-height: 1.5;
-}
-
-.publications .pub-mini-authors u {
-  color: var(--theme-text-secondary);
-  text-underline-offset: 2px;
+  text-wrap: pretty;
 }
 
 .publications .pub-mini-links {
   grid-column: 2;
-  margin-top: 6px;
+}
+
+@media screen and (max-width: 1080px) {
+  .publications .pub-row .title {
+    text-wrap: balance;
+  }
 }
 
 @media screen and (max-width: 640px) {
@@ -485,23 +452,26 @@
 
   .publications .links a.btn {
     min-height: 36px;
-    padding: 0 13px;
   }
 
   .publications .pub-mini {
     grid-template-columns: 74px minmax(0, 1fr);
-    gap: 3px 10px;
-    padding: 10px 6px;
-    margin: 0 -6px;
+    gap: 6px 10px;
   }
 
   .publications .pub-mini-badge {
+    align-self: start;
     width: 74px;
     font-size: 10.5px;
   }
 
-  .publications .pub-mini-title {
-    font-size: 13.5px;
+  .publications .pub-mini-authors,
+  .publications .pub-mini-links {
+    grid-column: 1 / -1;
+  }
+
+  .publications .pub-mini-authors {
+    font-size: 13px;
   }
 }
 
@@ -511,21 +481,7 @@
     background: transparent;
   }
 
-  .publications .pub-mini:hover::before {
-    opacity: 0;
-  }
-
   .publications .pub-row .abbr .teaser-frame:hover img.teaser {
     transform: none;
-  }
-
-  .publications .links a.btn:hover {
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .publications .pub-row .abbr img.teaser {
-    opacity: 1;
   }
 }
