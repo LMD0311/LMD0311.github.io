@@ -130,7 +130,7 @@
 
       /* Active nav section + synchronous hairline indicator */
       if (!sectionItems.length) return;
-      var marker = scrollY + Math.min(144, viewH * 0.24);
+      var marker = scrollY + Math.min(240, viewH * 0.3);
       var active = sectionItems[0];
       for (var i = 0; i < sectionItems.length; i++) {
         if (sectionItems[i].top <= marker) active = sectionItems[i];
@@ -630,15 +630,46 @@
     var items = newsScroll.querySelectorAll('li');
     var isExpanded = false;
     var transitionTimer = 0;
+    var previewCount = 5;
+    var previewHeight = -1;
+    var sizePending = false;
 
     // Fit complete entries even when the text reflows after fonts load.
+    // Batched in rAF and guarded against unchanged values to avoid ResizeObserver loops.
     function sizePreview() {
-      var count = window.matchMedia('(max-width: 640px)').matches ? 3 : 5;
-      var last = items[Math.min(count, items.length) - 1];
+      sizePending = false;
+      previewCount = window.matchMedia('(max-width: 640px)').matches ? 3 : 5;
+      var last = items[Math.min(previewCount, items.length) - 1];
       if (last) {
-        newsScroll.style.setProperty('--news-preview-height', (last.offsetTop + last.offsetHeight) + 'px');
+        var h = last.offsetTop + last.offsetHeight;
+        if (h !== previewHeight) {
+          previewHeight = h;
+          newsScroll.style.setProperty('--news-preview-height', h + 'px');
+        }
       }
       syncNewsFades();
+    }
+
+    function scheduleSizePreview() {
+      if (sizePending) return;
+      sizePending = true;
+      window.requestAnimationFrame(sizePreview);
+    }
+
+    /* Newly revealed entries drift in with a short stagger when expanding */
+    function staggerHiddenItems() {
+      for (var i = previewCount; i < items.length; i++) {
+        var item = items[i];
+        item.style.animationDelay = Math.min((i - previewCount) * 22, 300) + 'ms';
+        item.classList.add('news-enter');
+      }
+    }
+
+    function clearStagger() {
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.remove('news-enter');
+        items[i].style.removeProperty('animation-delay');
+      }
     }
 
     function syncNewsFades() {
@@ -676,23 +707,25 @@
         newsScroll.style.maxHeight = newsScroll.clientHeight + 'px';
         newsFrame.classList.toggle('is-expanded', isExpanded);
         newsFrame.classList.add('is-toggling');
+        if (isExpanded) staggerHiddenItems(); else clearStagger();
         void newsScroll.offsetHeight;
         newsScroll.style.maxHeight = isExpanded ? newsScroll.scrollHeight + 'px' : '';
         if (!isExpanded) newsScroll.scrollTo({ top: 0, behavior: 'smooth' });
         transitionTimer = window.setTimeout(function () {
           newsFrame.classList.remove('is-toggling');
           if (isExpanded) newsScroll.style.maxHeight = 'none';
+          clearStagger();
           syncNewsFades();
           scheduleMeasure();
-        }, 460);
+        }, 760);
       });
     }
 
     newsScroll.addEventListener('scroll', syncNewsFades, { passive: true });
     if (typeof ResizeObserver === 'function') {
-      new ResizeObserver(sizePreview).observe(newsScroll.querySelector('ul'));
+      new ResizeObserver(scheduleSizePreview).observe(newsScroll.querySelector('ul'));
     } else {
-      resizeCallbacks.push(sizePreview);
+      resizeCallbacks.push(scheduleSizePreview);
     }
     sizePreview();
   }());

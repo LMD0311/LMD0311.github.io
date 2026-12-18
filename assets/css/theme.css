@@ -137,36 +137,20 @@ html[data-theme="dark"] {
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 9999; }
 
-/* Smooth GPU-light palette cross-fade (mobile/touch & non-VT browsers) */
+/* Smooth GPU-light palette cross-fade (mobile/touch & non-VT browsers).
+   Applies uniformly so no element snaps while its neighbours fade;
+   the toggle button keeps its own icon rotation. */
 html.theme-fade,
-html.theme-fade body,
-html.theme-fade h1,
-html.theme-fade h2,
-html.theme-fade h3,
-html.theme-fade p,
-html.theme-fade a,
-html.theme-fade position,
-html.theme-fade .section-heading,
-html.theme-fade .news-scroll li,
-html.theme-fade .news-date,
-html.theme-fade .pub-group,
-html.theme-fade .publications ol.bibliography > li,
-html.theme-fade .pub-mini-list,
-html.theme-fade .pub-mini,
-html.theme-fade .pub-mini-badge,
-html.theme-fade .pub-row .abbr .badge,
-html.theme-fade .pub-row .abbr .teaser-frame,
-html.theme-fade .pub-row .author,
-html.theme-fade .pub-summary,
-html.theme-fade .editorial-list > li,
-html.theme-fade .exp-meta,
-html.theme-fade .exp-period,
-html.theme-fade .exp-logo,
-html.theme-fade .service-body,
-html.theme-fade .site-footer {
+html.theme-fade *:not(.theme-toggle, .theme-toggle *),
+html.theme-fade *:not(.theme-toggle, .theme-toggle *)::before,
+html.theme-fade *:not(.theme-toggle, .theme-toggle *)::after {
   transition: background-color 220ms var(--theme-ease-silky),
     color 220ms var(--theme-ease-silky),
-    border-color 220ms var(--theme-ease-silky);
+    border-color 220ms var(--theme-ease-silky),
+    fill 220ms var(--theme-ease-silky),
+    stroke 220ms var(--theme-ease-silky),
+    box-shadow 220ms var(--theme-ease-silky),
+    opacity 220ms var(--theme-ease-silky);
 }
 
 @media (prefers-reduced-motion: reduce) {

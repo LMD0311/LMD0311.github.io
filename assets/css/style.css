@@ -695,13 +695,20 @@ h2[id], h3[id], .pub-group[id] {
 }
 
 @keyframes target-glow {
-  0% { color: var(--theme-primary); }
-  65% { color: var(--theme-primary); }
-  100% { color: inherit; }
+  0%, 55% { color: var(--theme-primary); }
 }
 
 .anchor-highlight {
-  animation: target-glow 850ms var(--theme-ease-silky);
+  animation: target-glow 900ms var(--theme-ease-standard);
+}
+
+/* News expand: newly revealed entries drift in with a short stagger */
+@keyframes news-enter {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+}
+
+.news-scroll li.news-enter {
+  animation: news-enter 360ms var(--theme-ease-out-expo) backwards;
 }
 
 .full-list {
