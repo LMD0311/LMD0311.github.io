@@ -422,6 +422,19 @@
   grid-column: 2;
 }
 
+.publications .pub-mini-note {
+  grid-column: 2;
+  color: var(--theme-text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.publications .pub-mini-note b {
+  color: var(--theme-primary);
+  font-weight: 600;
+}
+
 @media screen and (max-width: 1080px) {
   .publications .pub-row .title {
     text-wrap: balance;
@@ -466,6 +479,7 @@
   }
 
   .publications .pub-mini-authors,
+  .publications .pub-mini-note,
   .publications .pub-mini-links {
     grid-column: 1 / -1;
   }
